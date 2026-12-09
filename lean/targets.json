@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-040958-3ABC-NovaesWeakAbsorptionCumulants",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider a perfectly coupled chaotic cavity with uniform absorption, broken time-reversal symmetry ($\\beta=2$), and a finite number $M$ of open channels. In dwell-time units, $\\gamma=\\tau_d/\\tau_a$ and $Q(\\gamma)=(I_M-SS^\\dagger)/\\gamma$ for $\\gamma>0$. The Wigner time delay is $\\tau_W=M^{-1}\\operatorname{Tr}Q$.\n\nUse Grabsch’s finite-channel joint law. On $[0,\\infty)^M\\times[0,1]^M$, with $\\Delta(z)=\\prod_{i<j}(z_i-z_j)$, the inverse proper delays are $\\gamma+x_i$ and the joint density is proportional to $W_\\gamma$.\n\n$$\nW_\\gamma(x,u)=e^{-M(\\sum_i x_i+\\gamma\\sum_j u_j)}\n\\Delta(x)^2\\Delta(u)^2\\prod_{i,j=1}^M\\bigl(x_i+\\gamma(1-u_j)\\bigr),\n\\qquad\n\\tau_W(\\gamma,x)=\\frac1M\\sum_{i=1}^M\\frac{1}{\\gamma+x_i}.\n$$\n\nAt $\\gamma=0$, the same weight gives the no-absorption law, with $x$-marginal proportional to $e^{-M\\sum_i x_i}\\Delta(x)^2\\prod_i x_i^M$. Let $m_r(\\gamma)=\\mathbb E_\\gamma[\\tau_W^r]$ with $m_0=1$. The cumulant $k_r(\\gamma)$ is $r!$ times the coefficient of $t^r$ in the formal logarithm of $\\sum_{j=0}^r m_j(\\gamma)t^j/j!$. In particular, $k_1$ is the mean and $k_2$ is the variance.\n\nDoes Eq. (41) hold for every pair of positive integers $M,n$ with $n<M$?\n\n$$\nk_n(\\gamma)=k_n(0)-\\frac{M^2}{2}\\,k_{n+1}(0)\\,\\gamma+O(\\gamma^2),\n\\qquad \\gamma\\downarrow0.\n$$\n\nFor each fixed $(M,n)$ the remainder means that there exist $C\\geq0$ and $\\delta>0$ such that the absolute difference from the displayed constant and linear terms is at most $C\\gamma^2$ for all $0<\\gamma<\\delta$.",
+          "title": "Novaes’s finite-channel weak-absorption cumulant conjecture for Wigner time delay",
+          "value": "The relation asks whether the next no-absorption cumulant determines the linear response with a quadratic error at each admissible finite channel count."
+        },
+        "zh": {
+          "statement": "考虑完全耦合、均匀吸收且时间反演对称性破缺（$\\beta=2$）的混沌腔，开放通道数 $M$ 有限。以驻留时间为单位，令 $\\gamma=\\tau_d/\\tau_a$。当 $\\gamma>0$ 时，$Q(\\gamma)=(I_M-SS^\\dagger)/\\gamma$，维格纳时延为 $\\tau_W=M^{-1}\\operatorname{Tr}Q$。\n\n采用 Grabsch 的有限通道联合分布。在 $[0,\\infty)^M\\times[0,1]^M$ 上，记 $\\Delta(z)=\\prod_{i<j}(z_i-z_j)$。本征时延的倒数为 $\\gamma+x_i$，联合密度正比于 $W_\\gamma$。\n\n$$\nW_\\gamma(x,u)=e^{-M(\\sum_i x_i+\\gamma\\sum_j u_j)}\n\\Delta(x)^2\\Delta(u)^2\\prod_{i,j=1}^M\\bigl(x_i+\\gamma(1-u_j)\\bigr),\n\\qquad\n\\tau_W(\\gamma,x)=\\frac1M\\sum_{i=1}^M\\frac{1}{\\gamma+x_i}.\n$$\n\n当 $\\gamma=0$ 时，同一权重给出无吸收分布，其 $x$ 的边缘密度正比于 $e^{-M\\sum_i x_i}\\Delta(x)^2\\prod_i x_i^M$。记 $m_r(\\gamma)=\\mathbb E_\\gamma[\\tau_W^r]$，其中 $m_0=1$。累积量 $k_r(\\gamma)$ 为 $\\sum_{j=0}^r m_j(\\gamma)t^j/j!$ 的形式对数中 $t^r$ 的系数乘以 $r!$。特别地，$k_1$ 是均值，$k_2$ 是方差。\n\n对每一组满足 $n<M$ 的正整数 $M,n$，式 (41) 是否成立？\n\n$$\nk_n(\\gamma)=k_n(0)-\\frac{M^2}{2}\\,k_{n+1}(0)\\,\\gamma+O(\\gamma^2),\n\\qquad \\gamma\\downarrow0.\n$$\n\n对每组固定的 $(M,n)$，余项要求存在 $C\\geq0$ 和 $\\delta>0$，使每个 $0<\\gamma<\\delta$ 时，左侧与右侧所列常数项和线性项之和的绝对差至多为 $C\\gamma^2$。",
+          "title": "Novaes 的有限通道维格纳时延弱吸收累积量猜想",
+          "value": "该关系询问在每个允许的有限通道数下，后一阶零吸收累积量能否决定线性响应，并将误差控制在二阶。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcel Novaes"
+        ],
+        "locator": "arXiv:2305.18235v1, §4, p. 6, Eq. (41) and the finite-M conjecture in the next sentence.",
+        "path": "README.md",
+        "prior_credit": "Marcel Novaes formulated the finite-channel conjecture and provided low-order expansions. He credits Aurélien Grabsch for the large-channel relation. Grabsch also supplies the joint law at finite channel count. TrureTuring’s fixed cumulant theorem addresses Eq. (58) in the strong-absorption limit.",
+        "revision": "4caf6e71df915804f1500c0c921e29e8702fe2b0",
+        "sha256": "0a6ef049ef3ff6cfbe491e359b0ca407eb243535f20c293c08293532ad5d2c6b"
+      },
+      "state": "preparing",
+      "target_digest": "f062f8b798077458bb9ec2344097152c0c07039a1b7eeab4b7f3cb03f26fc0c1"
+    }
+  }
 }
