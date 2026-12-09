@@ -24,6 +24,30 @@
           "value": "该关系询问在每个允许的有限通道数下，后一阶零吸收累积量能否决定线性响应，并将误差控制在二阶。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes (M,n)=(2,1) and every pair with M=n+1. The zero-absorption Laguerre law has finite moments up to and including order M.",
+        "correspondence": {
+          "conclusion": "For each pair the absolute error after the constant and linear terms in Eq. (41) has a quadratic upper bound as γ decreases to zero through positive values.",
+          "correspondence": "Lean defines the weight, delay, normalized moments and cumulants. The existential real witnesses express a separate quadratic bound for each fixed pair.",
+          "definitions": "The Wigner time delay is the normalized trace in dwell-time units. The density comes from Grabsch’s inverse-rate law and the cumulants are defined from its raw moments.",
+          "hypotheses": "Perfect coupling, uniform absorption, broken time-reversal symmetry and fixed integers 1≤n<M.",
+          "reviewer": "site-review-mx21mbhGSK2OWUqnS_XKTegRCP5fWo3duZ7utzc0qt8",
+          "scope": "All finite pairs whose two reference cumulants are defined, including M=n+1. Eq. (40) concerns spectral moments. Eq. (32) concerns the large-channel limit and Eqs. (54), (55) and (58) concern strong absorption.",
+          "source_statement": "Marcel Novaes, arXiv:2305.18235v1, §4, printed and PDF p. 6, Eq. (41) and the next sentence."
+        },
+        "dependencies": "Novaes arXiv:2305.18235v1, §§1, 2 and 4. Grabsch arXiv:1909.01002v2, Eqs. (2)–(4) and (85). Mathlib supplies real exponential and Lebesgue–Bochner integration.",
+        "domains": "Natural channel and moment indices. The rate and auxiliary vectors are real and the weight is supported on [0,∞)^M × [0,1]^M.",
+        "evidence": {
+          "audit_sha256": "d35391ce725e0be115461aa3850a26721723e5976127f880be598ede2d57083b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d98b5a30f716d148936ede21f2ede0fc3df804ad09abc98918f6febaf277bdd1"
+        },
+        "nonvacuity": "The weight has finite positive total mass. Every interval (0,δ) with positive δ contains positive absorption strengths.",
+        "preparer": "site-publication-4caf6e71df915804f1500c0c921e29e8702fe2b0",
+        "reviewer": "site-review-mx21mbhGSK2OWUqnS_XKTegRCP5fWo3duZ7utzc0qt8",
+        "source_sha256": "0a6ef049ef3ff6cfbe491e359b0ca407eb243535f20c293c08293532ad5d2c6b",
+        "target_digest": "f062f8b798077458bb9ec2344097152c0c07039a1b7eeab4b7f3cb03f26fc0c1"
+      },
       "source": {
         "authors": [
           "Marcel Novaes"
@@ -34,7 +58,7 @@
         "revision": "4caf6e71df915804f1500c0c921e29e8702fe2b0",
         "sha256": "0a6ef049ef3ff6cfbe491e359b0ca407eb243535f20c293c08293532ad5d2c6b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f062f8b798077458bb9ec2344097152c0c07039a1b7eeab4b7f3cb03f26fc0c1"
     }
   }

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the inverse proper delays are $\\gamma+x_i$ and the joint density is proportional to $W_\\gamma$.",
+      "id": "law",
+      "lean_fragment": "(∏ i, ∏ j, (p.1 i + γ * (1 - p.2 j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Wigner time delay is $\\tau_W=M^{-1}\\operatorname{Tr}Q$.",
+      "id": "wigner-delay",
+      "lean_fragment": "(M : ℝ)⁻¹ * ∑ i, (γ + x i)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m_r(\\gamma)=\\mathbb E_\\gamma[\\tau_W^r]$ with $m_0=1$.",
+      "id": "cumulants",
+      "lean_fragment": "fromMoments (fun r => moment M r γ) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does Eq. (41) hold for every pair of positive integers $M,n$ with $n<M$?",
+      "id": "finite-order",
+      "lean_fragment": "∀ M n : ℕ, 1 ≤ n → n < M →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k_n(\\gamma)=k_n(0)-\\frac{M^2}{2}\\,k_{n+1}(0)\\,\\gamma+O(\\gamma^2),",
+      "id": "quadratic-remainder",
+      "lean_fragment": "(M : ℝ) ^ 2 / 2 * NovaesWeakCumulants.cumulant M (n + 1) 0 * γ)| ≤ C * γ ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4caf6e71df915804f1500c0c921e29e8702fe2b0",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether the next zero-absorption cumulant gives the linear term with a quadratic remainder for every admissible fixed M and n.",
+      "credit": "Marcel Novaes proposed the finite-channel conjecture in arXiv:2305.18235v1, Eq. (41). Aurélien Grabsch derived the finite-channel law in arXiv:1909.01002v2, Eqs. (3)–(4), and the large-channel relation in Eq. (85). His journal article has DOI 10.1088/1751-8121/ab58de.",
+      "motivation": "Weak absorption perturbs the Wigner time delay in a chaotic cavity. Novaes asks how its cumulants respond for each finite channel count.",
+      "statement": "Consider a perfectly coupled chaotic cavity with uniform absorption, broken time-reversal symmetry ($\\beta=2$), and a finite number $M$ of open channels. In dwell-time units, $\\gamma=\\tau_d/\\tau_a$ and $Q(\\gamma)=(I_M-SS^\\dagger)/\\gamma$ for $\\gamma>0$. The Wigner time delay is $\\tau_W=M^{-1}\\operatorname{Tr}Q$.\n\nUse Grabsch’s finite-channel joint law. On $[0,\\infty)^M\\times[0,1]^M$, with $\\Delta(z)=\\prod_{i<j}(z_i-z_j)$, the inverse proper delays are $\\gamma+x_i$ and the joint density is proportional to $W_\\gamma$.\n\n$$\nW_\\gamma(x,u)=e^{-M(\\sum_i x_i+\\gamma\\sum_j u_j)}\n\\Delta(x)^2\\Delta(u)^2\\prod_{i,j=1}^M\\bigl(x_i+\\gamma(1-u_j)\\bigr),\n\\qquad\n\\tau_W(\\gamma,x)=\\frac1M\\sum_{i=1}^M\\frac{1}{\\gamma+x_i}.\n$$\n\nAt $\\gamma=0$, the same weight gives the no-absorption law, with $x$-marginal proportional to $e^{-M\\sum_i x_i}\\Delta(x)^2\\prod_i x_i^M$. Let $m_r(\\gamma)=\\mathbb E_\\gamma[\\tau_W^r]$ with $m_0=1$. The cumulant $k_r(\\gamma)$ is $r!$ times the coefficient of $t^r$ in the formal logarithm of $\\sum_{j=0}^r m_j(\\gamma)t^j/j!$. In particular, $k_1$ is the mean and $k_2$ is the variance.\n\nDoes Eq. (41) hold for every pair of positive integers $M,n$ with $n<M$?\n\n$$\nk_n(\\gamma)=k_n(0)-\\frac{M^2}{2}\\,k_{n+1}(0)\\,\\gamma+O(\\gamma^2),\n\\qquad \\gamma\\downarrow0.\n$$\n\nFor each fixed $(M,n)$ the remainder means that there exist $C\\geq0$ and $\\delta>0$ such that the absolute difference from the displayed constant and linear terms is at most $C\\gamma^2$ for all $0<\\gamma<\\delta$.",
+      "title": "Novaes’s finite-channel weak-absorption cumulant conjecture for Wigner time delay"
+    },
+    "zh": {
+      "contribution": "对每组零吸收时所需累积量有定义的通道数和阶数，检验下一阶零吸收累积量给出的线性响应是否具有二阶余项。",
+      "credit": "Marcel Novaes 在 arXiv:2305.18235v1 式 (41) 提出有限通道猜想。Aurélien Grabsch 在 arXiv:1909.01002v2 式 (3)–(4) 给出有限通道联合律，并在式 (85) 得到大通道数关系。Grabsch 期刊论文的 DOI 为 10.1088/1751-8121/ab58de。",
+      "motivation": "弱吸收会改变混沌腔的维格纳时延。Novaes 询问在每个有限通道数下，时延的累积量如何响应。",
+      "statement": "考虑完全耦合、均匀吸收且时间反演对称性破缺（$\\beta=2$）的混沌腔，开放通道数 $M$ 有限。以驻留时间为单位，令 $\\gamma=\\tau_d/\\tau_a$。当 $\\gamma>0$ 时，$Q(\\gamma)=(I_M-SS^\\dagger)/\\gamma$，维格纳时延为 $\\tau_W=M^{-1}\\operatorname{Tr}Q$。\n\n采用 Grabsch 的有限通道联合分布。在 $[0,\\infty)^M\\times[0,1]^M$ 上，记 $\\Delta(z)=\\prod_{i<j}(z_i-z_j)$。本征时延的倒数为 $\\gamma+x_i$，联合密度正比于 $W_\\gamma$。\n\n$$\nW_\\gamma(x,u)=e^{-M(\\sum_i x_i+\\gamma\\sum_j u_j)}\n\\Delta(x)^2\\Delta(u)^2\\prod_{i,j=1}^M\\bigl(x_i+\\gamma(1-u_j)\\bigr),\n\\qquad\n\\tau_W(\\gamma,x)=\\frac1M\\sum_{i=1}^M\\frac{1}{\\gamma+x_i}.\n$$\n\n当 $\\gamma=0$ 时，同一权重给出无吸收分布，其 $x$ 的边缘密度正比于 $e^{-M\\sum_i x_i}\\Delta(x)^2\\prod_i x_i^M$。记 $m_r(\\gamma)=\\mathbb E_\\gamma[\\tau_W^r]$，其中 $m_0=1$。累积量 $k_r(\\gamma)$ 为 $\\sum_{j=0}^r m_j(\\gamma)t^j/j!$ 的形式对数中 $t^r$ 的系数乘以 $r!$。特别地，$k_1$ 是均值，$k_2$ 是方差。\n\n对每一组满足 $n<M$ 的正整数 $M,n$，式 (41) 是否成立？\n\n$$\nk_n(\\gamma)=k_n(0)-\\frac{M^2}{2}\\,k_{n+1}(0)\\,\\gamma+O(\\gamma^2),\n\\qquad \\gamma\\downarrow0.\n$$\n\n对每组固定的 $(M,n)$，余项要求存在 $C\\geq0$ 和 $\\delta>0$，使每个 $0<\\gamma<\\delta$ 时，左侧与右侧所列常数项和线性项之和的绝对差至多为 $C\\gamma^2$。",
+      "title": "Novaes 的有限通道维格纳时延弱吸收累积量猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-040958-3ABC-NovaesWeakAbsorptionCumulants",
+  "review_scope": {
+    "boundary_cases": "The target includes (M,n)=(2,1) and every pair with M=n+1. The zero-absorption Laguerre law has finite moments up to and including order M.",
+    "correspondence": {
+      "conclusion": "For each pair the absolute error after the constant and linear terms in Eq. (41) has a quadratic upper bound as γ decreases to zero through positive values.",
+      "correspondence": "Lean defines the weight, delay, normalized moments and cumulants. The existential real witnesses express a separate quadratic bound for each fixed pair.",
+      "definitions": "The Wigner time delay is the normalized trace in dwell-time units. The density comes from Grabsch’s inverse-rate law and the cumulants are defined from its raw moments.",
+      "hypotheses": "Perfect coupling, uniform absorption, broken time-reversal symmetry and fixed integers 1≤n<M.",
+      "reviewer": "site-review-mx21mbhGSK2OWUqnS_XKTegRCP5fWo3duZ7utzc0qt8",
+      "scope": "All finite pairs whose two reference cumulants are defined, including M=n+1. Eq. (40) concerns spectral moments. Eq. (32) concerns the large-channel limit and Eqs. (54), (55) and (58) concern strong absorption.",
+      "source_statement": "Marcel Novaes, arXiv:2305.18235v1, §4, printed and PDF p. 6, Eq. (41) and the next sentence."
+    },
+    "dependencies": "Novaes arXiv:2305.18235v1, §§1, 2 and 4. Grabsch arXiv:1909.01002v2, Eqs. (2)–(4) and (85). Mathlib supplies real exponential and Lebesgue–Bochner integration.",
+    "domains": "Natural channel and moment indices. The rate and auxiliary vectors are real and the weight is supported on [0,∞)^M × [0,1]^M.",
+    "nonvacuity": "The weight has finite positive total mass. Every interval (0,δ) with positive δ contains positive absorption strengths.",
+    "preparer": "site-publication-4caf6e71df915804f1500c0c921e29e8702fe2b0",
+    "reviewer": "site-review-mx21mbhGSK2OWUqnS_XKTegRCP5fWo3duZ7utzc0qt8",
+    "source_sha256": "0a6ef049ef3ff6cfbe491e359b0ca407eb243535f20c293c08293532ad5d2c6b",
+    "target_digest": "f062f8b798077458bb9ec2344097152c0c07039a1b7eeab4b7f3cb03f26fc0c1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcel Novaes"
+    ],
+    "locator": "arXiv:2305.18235v1, §4, p. 6, Eq. (41) and the finite-M conjecture in the next sentence.",
+    "path": "README.md",
+    "prior_credit": "Marcel Novaes formulated the finite-channel conjecture and provided low-order expansions. He credits Aurélien Grabsch for the large-channel relation. Grabsch also supplies the joint law at finite channel count. TrureTuring’s fixed cumulant theorem addresses Eq. (58) in the strong-absorption limit.",
+    "revision": "4caf6e71df915804f1500c0c921e29e8702fe2b0",
+    "sha256": "0a6ef049ef3ff6cfbe491e359b0ca407eb243535f20c293c08293532ad5d2c6b"
+  },
+  "source_digest": "0a6ef049ef3ff6cfbe491e359b0ca407eb243535f20c293c08293532ad5d2c6b",
+  "sources": {
+    "README.md": {
+      "sha256": "0a6ef049ef3ff6cfbe491e359b0ca407eb243535f20c293c08293532ad5d2c6b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.MeasureTheory.Integral.Bochner.Basic\nimport Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar\nimport Mathlib.Analysis.SpecialFunctions.Exp\n\nopen MeasureTheory\nopen scoped BigOperators\n\n/-- The squared Vandermonde of a vector of rates or auxiliary variables. -/\nnoncomputable def NovaesWeakCumulants.vandermondeSq {M : ℕ} (x : Fin M → ℝ) : ℝ :=\n  ∏ i, ∏ j, if i < j then (x i - x j) ^ 2 else 1\n\n/-- Grabsch's unitary-class weight in dwell-time units, with inverse rates\n`γ + x i` and the auxiliary variables rescaled to the unit cube. -/\nnoncomputable def NovaesWeakCumulants.weight (M : ℕ) (γ : ℝ)\n    (p : (Fin M → ℝ) × (Fin M → ℝ)) : ℝ := by\n  classical\n  exact\n    if (∀ i, 0 ≤ p.1 i) ∧ (∀ j, 0 ≤ p.2 j ∧ p.2 j ≤ 1) then\n      Real.exp (-(M : ℝ) * ((∑ i, p.1 i) + γ * (∑ j, p.2 j))) *\n        vandermondeSq p.1 * vandermondeSq p.2 *\n        (∏ i, ∏ j, (p.1 i + γ * (1 - p.2 j)))\n    else 0\n\n/-- The normalized trace of the time-delay matrix. -/\nnoncomputable def NovaesWeakCumulants.delay (M : ℕ) (γ : ℝ) (x : Fin M → ℝ) : ℝ :=\n  (M : ℝ)⁻¹ * ∑ i, (γ + x i)⁻¹\n\n/-- The raw moment of the normalized trace. At zero the auxiliary factor\ncancels, leaving the no-absorption Laguerre rate law. -/\nnoncomputable def NovaesWeakCumulants.moment (M n : ℕ) (γ : ℝ) : ℝ :=\n  (∫ p : (Fin M → ℝ) × (Fin M → ℝ), weight M γ p * delay M γ p.1 ^ n) /\n    (∫ p : (Fin M → ℝ) × (Fin M → ℝ), weight M γ p)\n\n/-- Cumulants from the finite moment recurrence, with the zeroth moment\nimplicitly one. This also applies when only finitely many moments exist. -/\nnoncomputable def NovaesWeakCumulants.fromMoments (m : ℕ → ℝ) (n : ℕ) : ℝ :=\n  match n with\n  | 0 => 0\n  | k + 1 =>\n    m (k + 1) - ∑ j : Fin k, (k.choose j.val : ℝ) *\n      fromMoments m (j.val + 1) * m (k - j.val)\ntermination_by n\ndecreasing_by exact Nat.succ_lt_succ j.isLt\n\n/-- The nth cumulant of the Wigner time delay. -/\nnoncomputable def NovaesWeakCumulants.cumulant (M n : ℕ) (γ : ℝ) : ℝ :=\n  fromMoments (fun r => moment M r γ) n\n\n/-- Novaes, arXiv:2305.18235v1, Eq. (41), for every fixed pair whose\ntwo cumulants at zero exist. -/\ndef wishpool_target_prop : Prop :=\n  ∀ M n : ℕ, 1 ≤ n → n < M →\n    ∃ C δ : ℝ, 0 ≤ C ∧ 0 < δ ∧\n      ∀ γ : ℝ, 0 < γ → γ < δ →\n        |NovaesWeakCumulants.cumulant M n γ -\n            (NovaesWeakCumulants.cumulant M n 0 -\n              (M : ℝ) ^ 2 / 2 * NovaesWeakCumulants.cumulant M (n + 1) 0 * γ)| ≤ C * γ ^ 2\n",
+    "state": "preparing",
+    "target_digest": "f062f8b798077458bb9ec2344097152c0c07039a1b7eeab4b7f3cb03f26fc0c1"
+  },
+  "target_id": "proposition"
+}
