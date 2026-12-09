@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At γ=0 the auxiliary factor separates. The rate marginal is proportional to exp(−M∑xᵢ) Δ(x)² ∏xᵢ^M, the β=2 Laguerre law.",
+      "clause": "law",
+      "conclusion": "In Grabsch Eq. (4) put Γᵢ=γ+xᵢ and tⱼ=γuⱼ. The common factor γ^(M²) exp(−M²γ) cancels in normalization.",
+      "definitions": "The support condition, exponential, squared Vandermondes and rate product give Wγ.",
+      "dependencies": "Finite products and sums, real exponential and Lebesgue integration.",
+      "hypotheses": "The weight uses β=2, perfect coupling and uniform absorption.",
+      "nonvacuity": "The weight is positive for distinct positive rates and distinct interior auxiliary coordinates. Polynomial growth in the rates is controlled by the exponential.",
+      "quantifiers": "There is a rate and an auxiliary coordinate for each channel.",
+      "scope_and_credit": "Aurélien Grabsch, arXiv:1909.01002v2, Eqs. (2)–(4), J. Phys. A 53 (2020), 025202, DOI 10.1088/1751-8121/ab58de.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At γ=0 the planes xᵢ=0 have zero Lebesgue measure. The real inverse convention there leaves the integrals unchanged.",
+      "clause": "wigner-delay",
+      "conclusion": "The normalized trace is the average of the reciprocal rates.",
+      "definitions": "Grabsch uses Heisenberg units and defines Γ=(MQ)⁻¹. The reciprocal Γᵢ⁻¹ gives a proper delay in Novaes’s dwell-time units.",
+      "dependencies": "Finite sums, real inverse and coercion of channel count into ℝ.",
+      "hypotheses": "The scope uses positive M and rates from the frozen joint law.",
+      "nonvacuity": "The rates and mean delay are positive on an open subset of the support.",
+      "quantifiers": "The sum contains all M proper delays and is divided by M.",
+      "scope_and_credit": "Novaes §1 defines the normalized trace and absorption parameter. §2, p. 4, sets the dwell-time unit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the formal logarithm uses finitely many moments and the constant term one.",
+      "clause": "cumulants",
+      "conclusion": "The recurrence gives k₁=m₁ and k₂=m₂−m₁².",
+      "definitions": "The ratio of weighted integral and total mass gives mᵣ. Comparing coefficients in G′=G(log G)′ gives the fromMoments recurrence.",
+      "dependencies": "Bochner integration on a real product space and natural binomial coefficients.",
+      "hypotheses": "At positive γ the delay is bounded by 1/γ on the support. At zero absorption the target uses finite moments.",
+      "nonvacuity": "The normalized zeroth moment equals one because the weight has finite positive mass.",
+      "quantifiers": "An order r cumulant uses only moments through order r.",
+      "scope_and_credit": "Novaes Eq. (41) concerns cumulants of the Wigner time delay.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes n=1 and M=n+1. A zero exponent at r=M is integrable, whereas r>M gives a divergent integral on such a region.",
+      "clause": "finite-order",
+      "conclusion": "Moments through order n+1 are finite exactly when n+1≤M. Each admissible pair has its own remainder bound.",
+      "definitions": "The zero-absorption density includes a factor xᵢ^M for each rate.",
+      "dependencies": "Natural number quantification and the finite-moment range of the Laguerre rate law.",
+      "hypotheses": "As one rate goes to zero with the others separated, the r-th moment has local behavior xᵢ^(M−r). The rates at infinity have exponential decay.",
+      "nonvacuity": "The pair (2,1) is admissible with finite first and second moments.",
+      "quantifiers": "Every pair with 1≤n<M is covered, so M≥2.",
+      "scope_and_credit": "The sentence after Novaes Eq. (41) gives the finite-M conjecture. Eq. (40) is separately about spectral moments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The point γ=0 supplies both reference cumulants.",
+      "clause": "quadratic-remainder",
+      "conclusion": "The coefficient is −M²kₙ₊₁(0)/2 and the bound is Cγ² with C≥0 and δ>0.",
+      "definitions": "The error is the absolute deviation from the constant and linear terms.",
+      "dependencies": "Real absolute value, arithmetic, powers and inequalities.",
+      "hypotheses": "The inequalities 0<γ<δ encode the right limit.",
+      "nonvacuity": "Every δ>0 admits positive γ smaller than δ.",
+      "quantifiers": "C and δ occur after the two integer parameters and before γ.",
+      "scope_and_credit": "Novaes printed Eq. (41) with O(γ²). Grabsch Eq. (85) states the corresponding relation for large channel counts.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d98b5a30f716d148936ede21f2ede0fc3df804ad09abc98918f6febaf277bdd1",
+  "repository": "lean4human/L4H-20261209-040958-3ABC-NovaesWeakAbsorptionCumulants",
+  "reviewer_operation": "site-review-mx21mbhGSK2OWUqnS_XKTegRCP5fWo3duZ7utzc0qt8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement carries the model, normalized observable, cumulant definition, finite-moment domain and all terms of Eq. (41) including O(γ²). Its source names Marcel Novaes and fixes the arXiv v1 location. The adjacent Eq. (40) and the large-channel and strong-absorption questions have distinct observables or limits. The Grabsch URL reaches the correct preprint. Crossref gives the journal DOI as 10.1088/1751-8121/ab58de. The published reference has the mistyped suffix ab5c87.",
+  "source_digest": "0a6ef049ef3ff6cfbe491e359b0ca407eb243535f20c293c08293532ad5d2c6b",
+  "target_id": "proposition"
+}
